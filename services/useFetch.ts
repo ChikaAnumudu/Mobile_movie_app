@@ -27,6 +27,7 @@ const useFetch = <T>(fetchFunction: () => Promise<T>, autoFetch = true) => {
     setError(null);
   };
 
+  //   fetching the data
   useEffect(() => {
     if (autoFetch) {
       fetchData();
