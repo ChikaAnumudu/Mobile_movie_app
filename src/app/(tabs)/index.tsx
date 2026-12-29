@@ -43,7 +43,6 @@ export default function Index() {
         {moviesLoading ? (
           <ActivityIndicator size="large" color="#0000ff" />
         ) : moviesError ? (
-          // <Text>Error: {moviesError?.message}</Text>
           <Text>Error: {String(moviesError)}</Text>
         ) : (
           <View className="flex-1 mt-5">
