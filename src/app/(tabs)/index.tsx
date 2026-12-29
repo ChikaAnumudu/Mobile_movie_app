@@ -1,12 +1,14 @@
 import { useRouter } from "expo-router";
 import {
   ActivityIndicator,
+  FlatList,
   Image,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
+import MovieCard from "../../../components/MovieCards";
 import SearchBars from "../../../components/SearchBars";
 import { icons } from "../../../constants/icons";
 import { images } from "../../../constants/images";
@@ -22,6 +24,7 @@ export default function Index() {
     loading: moviesLoading,
     error: moviesError,
   } = useFetch(() =>
+    // search query
     fetchMovies({
       query: "",
     }),
@@ -40,7 +43,8 @@ export default function Index() {
         {moviesLoading ? (
           <ActivityIndicator size="large" color="#0000ff" />
         ) : moviesError ? (
-          <Text>Error: {moviesError?.message}</Text>
+          // <Text>Error: {moviesError?.message}</Text>
+          <Text>Error: {String(moviesError)}</Text>
         ) : (
           <View className="flex-1 mt-5">
             <SearchBars
@@ -52,6 +56,24 @@ export default function Index() {
               <Text className="text-lg text-white font-bold mt-5 mb-3">
                 Latest Movies
               </Text>
+
+              <FlatList
+                data={movies}
+                renderItem={({ item }) => (
+                  // <Text className="text-white text-sm">{item.title}</Text>
+                  <MovieCard {...item} />
+                )}
+                keyExtractor={(item) => item.id.toString()}
+                numColumns={3}
+                columnWrapperStyle={{
+                  justifyContent: "flex-start",
+                  gap: 20,
+                  paddingRight: 5,
+                  marginBottom: 10,
+                }}
+                className="mt-2 pb-32"
+                scrollEnabled={false}
+              />
             </>
           </View>
         )}

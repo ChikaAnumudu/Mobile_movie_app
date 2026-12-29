@@ -23,6 +23,11 @@ export const fetchMovies = async ({ query }: { query: string }) => {
   return data.results;
 };
 
+console.log(
+  "TOKEN CHECK:",
+  process.env.EXPO_PUBLIC_MOVIE_API_KEY?.slice(0, 10),
+);
+
 // const url = "https://api.themoviedb.org/3/authentication";
 // const options = {
 //   method: "GET",
